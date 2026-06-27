@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio Yasmim </title>
+    <link rel="stylesheet" href="style.css"> <!--Vincula o arquivo de estilização (CSS)-->
+</head>
+<body>
+
+    <!--Barra de navegação-->
+    <header class="menu-container">
+        <nav class="menu">
+            <div class="logo">Portfólio</div> <!--Identificação do site-->
+            <div class="links-nav"> <!--Link para navegação interna por âncoras na mesma página-->
+                <a href="#sobre">Sobre mim</a>
+                <a href="#formacao">Formação</a>
+                <a href="#portfolio">Portfólio</a>
+                <a href="#contato">Contato</a>
+            </div>
+            <!--Botão feito com JavaScript para alternância dinâmica do tema visual-->
+            <button id="btn-tema" class="btn-tema">Alternar Visual</button>
+        </nav>
+    </header>
+
+    <!--Container principal-->
+    <main class="wrapper-principal">
+
+        <!--Apresentação sobre mim (com efeito visual flutuante na foto)-->
+        <section id="sobre" class="secao-conteudo">
+            <div class="grade-sobre">
+                <div class="texto-apresentacao"> <!--Texto descritivo e contextualizado da transição de carreira-->
+                    <span class="tag-status">Desenvolvedora em formação</span>
+                    <h1>Olá, eu sou a <span class="destaque-roxo">Yasmim!</span></h1>
+                    <p class="subtitulo">Estudante de Análise e Desenvolvimento de Sistemas</p>
+                    <p>Minha trajetória profissional começou na Biologia, na qual sou licenciada. No entanto, o desejo de inovação me moveu a buscar novos horizontes, resultando em uma transição de carreira para a área da tecnologia. Hoje, focada no curso de ADS, volto minha atenção a aprender e evoluir como desenvolvedora. Focada em unir a seriedade da lógica de programação à fluidez do design moderno.</p>
+                </div>
+                <div class="container-foto"> <!--Bloco que contém a imagem de perfil com animação de flutuação por CSS-->
+                    <img src="imagens/yasmim.png" alt="Foto de Perfil Yasmim" class="foto-perfil-flutuante">
+                    <div class="efeito-brilho"></div> <!--Div vazia sendo exclusiva para renderizar o efeito de brilho neon roxo no fundo-->
+                </div>
+            </div>
+        </section>
+
+        <!--Apresentando minha formação acadêmica-->
+        <section id="formacao" class="secao-conteudo">
+            <div class="card-interno"> <!--Organizados em formto de conograma-->
+                <h2>Formação & Cursos</h2>
+                <div class="linha-do-tempo">
+                    <div class="item-cronograma">
+                        <h3>Análise e Desenvolvimento de Sistemas</h3>
+                        <p class="instituicao">Centro Universitário Internacional UNINTER</p>
+                        <p>Desenvolvimento focado em engenharia de requisitos, modelagem de sistemas (UML) e estruturação de bancos de dados relacionais.</p>
+                    </div>
+                    <div class="item-cronograma">
+                        <h3>Licenciatura em Biologia</h3>
+                        <p class="instituicao">Primeira Graduação Concluída</p>
+                        <p>Formação voltada para a área científica, acadêmica e de análise crítica, servindo como base para raciocínio lógico.</p>
+                    </div>
+                    <div class="item-cronograma">
+                        <h3>Desenvolvimento Web & Tecnologia</h3>
+                        <p class="instituicao">Curso em Vídeo / Alura</p>
+                        <p>Capacitação prática voltada aos fundamentos da programação, lógica, HTML5, CSS3 e JavaScript. </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--Apresentação do Portifólio-->
+        <section id="portfolio" class="secao-conteudo">
+            <div class="card-interno"><!--Exibição dos projetos em formato de grade-->
+                <h2>Projetos Recentes</h2>
+                <div class="grade-portfolio">
+                    <div class="projeto-card">
+                        <div class="projeto-topo">🤖 Landing Page</div>
+                        <h3>Projeto RoboZin</h3><br>
+                        <p>Primeiro website desenvolvido de forma autônoma para consolidação de estudos em HTML5 e CSS3. A página possui estrutura moderna e estruturada, aplicando conceitos de estilização, alinhamento e semântica web.</p>
+                    </div>
+                    <div class="projeto-card">
+                        <div class="projeto-topo">🌐 Interface Fluida</div>
+                        <h3>Portfólio de Alta Performance</h3><br>
+                        <p>Criação de design responsivo e fluido utilizando exclusivamente regras modernas de CSS, transições suaves e manipulação de eventos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--Área de contato (Formulário para captura e validação das informações no JavaScript)-->
+        <section id="contato" class="secao-conteudo">
+            <div class="card-interno">
+                <h2>Conectar-se</h2>
+                <p>Precisa de um sistema sob medida ou quer trocar ideias sobre tecnologia? Envie sua mensagem.</p><br>
+                
+                <form id="form-contato" novalidate> <!--O atributo novalidate impede que o navegador faça a validação padrão, transferindo essa lógica para o JavaScript-->
+                    <div class="campo-grupo">
+                        <label for="nome">Nome</label>
+                        <input type="text" id="nome" placeholder="Seu nome completo">
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" placeholder="seu@email.com">
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="mensagem">Mensagem</label>
+                        <textarea id="mensagem" rows="4" placeholder="Como posso ajudar?"></textarea>
+                    </div>
+                    <button type="submit" class="btn-enviar">Enviar Proposta</button>
+                </form>
+            </div>
+        </section>
+        <!--Rodapé (agrupando informações, links externos e contato direto)-->
+        <footer class="rodape-container"> 
+        <div class="conteudo-rodape">
+            
+            <div class="redes-sociais"> <!--Links de redes sociais externos. O target="_blank" faz o link abrir em uma nova aba do navegador-->
+                <a href="https://www.instagram.com/yas.galvao?igsh=cXU2MGVmdWQ1anZz" target="_blank" class="icone-link">
+                    <img src="imagens/instagram.png" alt="Instagram">  
+                </a>
+                <a href="https://www.facebook.com/share/1G2syG7qmU/?mibextid=wwXIfr" target="_blank" class="icone-link">
+                    <img src="imagens/facebook.png" alt="Facebook">
+                </a>
+            </div>
+
+            <div class="contatos-texto"> <!--Exibição das informações de contato acompanhados de ícones ilustrativos-->
+                <div class="linha-contato">
+                    <img src="imagens/email.png" alt="E-mail" class="icone-pequeno">
+                    <span>yasmimgalvao199@gmail.com</span>
+                </div>
+                <div class="linha-contato">
+                    <img src="imagens/whatsapp.png" alt="Telefone" class="icone-pequeno">
+                    <span>(91) 99978-7539</span>
+                </div>
+            </div>
+            <br><br>
+            <!--Texto de direitos autorais da página-->
+            <p class="direitos">&copy; 2026 Yasmim. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    </main>
+    <!--Inclusão do script de comportamento dinâmico e validações antes do fechamento-->
+    <script src="script.js"></script>
+</body>
+</html>

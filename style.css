@@ -1,0 +1,403 @@
+/*Configuração Root e cores do tema escuro*/
+:root {
+    --bg-principal: #09060b;     
+    --bg-card: #140e1a;           
+    --cor-texto: #e5def0;       
+    --acai-neon: #822faf;          
+    --acai-escuro: #3a075c;       
+    --borda-suave: #2a1d36;       
+}
+
+/*Tema claro alternativo*/
+body.light-mode {
+    --bg-principal: #f4f0f8;
+    --bg-card: #ffffff;
+    --cor-texto: #1f122b;
+    --acai-neon: #672290;
+    --acai-escuro: #e2d5ed;
+    --borda-suave: #dcd0e8;
+}
+/*Configurações gerais e reset*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /*Inclui bordas e preenchimentos no tamanho total do elemento*/
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    transition: background-color 0.4s ease, border-color 0.4s ease, transform 0.3s ease; /*Suaviza a transição de cores ao alternar o tema visual*/
+}
+
+body {
+    background-color: var(--bg-principal);
+    color: var(--cor-texto);
+    scroll-behavior: smooth; /*Cria o efeito fluido de rolagem ao clicar nos links de ancoragem*/
+    overflow-x: hidden; /*Previne barras de rolagem horizontais*/
+}
+
+/*Barra de navegação*/
+.menu-container {
+    position: fixed; /*Prende o menu no topo durante a rolagem*/
+    top: 0;
+    width: 100%;
+    z-index: 1000; /*Garante que o menu flutue por cima de todas as seções*/
+    background: rgba(9, 6, 11, 0.75);
+    backdrop-filter: blur(12px); /* Efeito de vidro borrado moderno */
+    border-bottom: 1px solid var(--borda-suave);
+    padding: 15px 0;
+}
+
+body.light-mode .menu-container {
+    background: rgba(244, 240, 248, 0.75);
+}
+
+.menu {
+    max-width: 1100px;
+    margin: 0 auto; /*Centraliza o container horizontalmente*/
+    display: flex; /*Cria um contexto flexível para distribuição dos itens*/
+    justify-content: space-between; /*Afasta o logotipo dos links para as extremidades*/
+    align-items: center; /*Alinha verticalmente os elementos no centro da barra*/
+    padding: 0 20px; 
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: -0.5px;
+    color: var(--acai-neon);
+}
+
+.links-nav a {
+    text-decoration: none; /*Remove o sublinhado padrão dos links*/
+    color: var(--cor-texto);
+    font-weight: 500;
+    margin-left: 20px;
+    font-size: 0.95rem;
+    opacity: 0.8;
+}
+
+.links-nav a:hover {
+    opacity: 1;
+    color: var(--acai-neon);
+}
+
+/*Container principal*/
+.wrapper-principal {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 100px 20px;
+}
+
+/* LAYOUT DE SEÇÕES */
+.secao-conteudo {
+    padding: 60px 0;
+    min-height: 80vh; /*Garante que cada seção ocupe a maior parte da altura da tela*/
+    display: flex;
+    align-items: center;
+    text-align: justify; /*Formatação justificada conforme preferência estética*/
+}
+
+/*Grade de apresentação sobre mim*/
+.grade-sobre {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    width: 100%;
+}
+
+.texto-apresentacao { /*Bloco de texto expande e ocupa o espaço disponível proporcionalmente*/
+    flex: 1;
+}
+
+.tag-status {
+    background-color: var(--acai-escuro);
+    color: var(--acai-neon);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 15px;
+    border: 1px solid var(--acai-neon);
+}
+
+h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.destaque-roxo {
+    color: var(--acai-neon);
+}
+
+.subtitulo {
+    font-size: 1.2rem;
+    color: var(--cor-texto);
+    opacity: 0.7;
+    margin-bottom: 20px;
+}
+
+/*Animação flutuante da foto*/
+.container-foto {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.foto-perfil-flutuante {
+    width: 240px;
+    height: 240px;
+    border-radius: 50%; /*Recorta a imagem perfeitamente em formato circular*/
+    object-fit: cover; /*Impede a distorção da imagem ao preencher as dimensões fixas*/
+    border: 3px solid var(--acai-neon);
+    box-shadow: 0 10px 30px rgba(130, 47, 175, 0.3);
+    z-index: 2; /*Posiciona a foto à frente da camada de brilho de fundo*/
+    animation: flutuar 4s ease-in-out infinite; /*Aplicação da animação*/
+}
+
+/*Definição dos frames de flutuação*/
+@keyframes flutuar {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-15px); /* Deslocamento suave para cima */
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+/*Brilho neon estático de fundo*/
+.efeito-brilho {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    background: var(--acai-neon);
+    filter: blur(60px);
+    opacity: 0.2;
+    z-index: 1;
+}
+
+/*Estilização dos cards*/
+.card-interno {
+    background-color: var(--bg-card);
+    border: 1px solid var(--borda-suave);
+    border-radius: 12px;
+    padding: 40px;
+    width: 100%;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+h2 {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    border-left: 4px solid var(--acai-neon);
+    padding-left: 15px;
+}
+
+.linha-do-tempo {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.item-cronograma {
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--borda-suave);
+}
+
+.item-cronograma:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.instituicao {
+    color: var(--acai-neon);
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin: 5px 0 10px 0;
+}
+
+/*Grade dos projetos*/
+.grade-portfolio {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /*Divide o espaço em duas colunas de tamanhos idênticos*/
+    gap: 20px;
+}
+
+.projeto-card {
+    background-color: var(--bg-principal);
+    border: 1px solid var(--borda-suave);
+    border-radius: 8px;
+    padding: 25px;
+}
+
+/*Efeito interativo suave ao passar o mouse sobre o projeto*/
+.projeto-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--acai-neon);
+}
+
+.projeto-topo {
+    font-size: 0.8rem;
+    opacity: 0.6;
+    margin-bottom: 15px;
+}
+
+/*Formulário de contato*/
+.campo-grupo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.campo-grupo label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    opacity: 0.9;
+}
+
+input, textarea {
+    background-color: var(--bg-principal);
+    border: 1px solid var(--borda-suave);
+    color: var(--cor-texto);
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+/*Para dar feedback ao usuário quando o campo estiver selecionado/ativo*/
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--acai-neon);
+    box-shadow: 0 0 8px rgba(130, 47, 175, 0.4);
+}
+
+.btn-enviar {
+    background-color: var(--acai-neon);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer; /*Altera o cursor para formato de mãozinha indicando clique*/
+    width: 100%;
+    font-size: 1rem;
+}
+
+.btn-enviar:hover {
+    background-color: #9a3ecf; /*Variação de tom roxo mais claro no hover*/
+}
+
+/*Botão de tema*/
+.btn-tema {
+    background: transparent;
+    border: 1px solid var(--acai-neon);
+    color: var(--cor-texto);
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.btn-tema:hover {
+    background: var(--acai-neon);
+    color: white;
+}
+
+/*Responsividade, para o site funcionar perfeitamente em celulares*/
+@media (max-width: 768px) {
+    .grade-sobre {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+    .grade-portfolio {
+        grid-template-columns: 1fr;
+    }
+    h1 {
+        font-size: 2.2rem;
+    }
+    .foto-perfil-flutuante {
+        width: 180px;
+        height: 180px;
+    }
+}
+
+/*Estilização do rodapé*/
+.rodape-container {
+    background-color: var(--bg-card); /* Usa o roxo bem escuro de fundo */
+    border-top: 1px solid var(--borda-suave);
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.conteudo-rodape {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+/*Redes sociais com efeito fluido ao passar o mouse*/
+.redes-sociais {
+    display: flex;
+    gap: 20px;
+}
+
+.icone-link img {
+    width: 32px;  /*Tamanho dos ícones das redes sociais*/
+    height: 32px;
+    transition: transform 0.3s ease;
+}
+
+/*Efeito de levitar quando passa o mouse*/
+.icone-link img:hover {
+    transform: translateY(-4px);
+}
+
+/*Organização das linhas de texto*/
+.contatos-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 0.95rem;
+    opacity: 0.8;
+}
+
+.linha-contato {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px; /*Espaço entre o ícone e o texto*/
+}
+
+.icone-pequeno {
+    width: 18px; /*Tamanho menor e elegante para os ícones de texto*/
+    height: 18px;
+}
+
+.direitos {
+    font-size: 0.8rem;
+    opacity: 0.5;
+    margin-top: 10px;
+}
+
+/*Ajuste para celulares*/
+@media (max-width: 768px) {
+    .rodape-container {
+        padding: 30px 15px;
+    }
+}
+
+/*Quando o corpo do site tiver a classe light-mode, mude os ícones do rodapé (filtro de inversão cromática)*/
+body.light-mode .icone-link img,
+body.light-mode .icone-pequeno {
+    filter: invert(1) brightness(0.2);
+}
